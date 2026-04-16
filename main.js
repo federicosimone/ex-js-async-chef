@@ -6,16 +6,23 @@ async function fetchJson(url) {
 
 
 
-
 async function getChefBirthday(id) {
     const ricetta = await fetchJson(`https://dummyjson.com/recipes/${id}`);
     const user = await fetchJson(`https://dummyjson.com/users/${ricetta.userId}`)
     return user.birthDate;
 }
 
+
 (async () => {
-    const compleannoChef = await getChefBirthday(2);
-    console.log('Lo chef è nato il ', compleannoChef);
+    try {
+        const compleannoChef = await getChefBirthday(2);
+        console.log('Lo chef è nato il ', compleannoChef);
+    } catch (error) {
+        console.error("Si è verificato un errore : ", error.message);
+    } finally {
+        console.log("Operazione completata!")
+    }
+
 })();
 
 
