@@ -1,8 +1,25 @@
-async function getChefBirthday(id) {
-    const responseRicetta = await fetch(`https://dummyjson.com/recipes/${id}`);
-    const ricetta = await responseRicetta.json();
-    return ricetta
+async function fetchJson(url) {
+    const response = await fetch(url);
+    const obj = await response.json();
+    return obj;
 }
 
-const ricetta = getChefBirthday(2) // il return della funzione viene salvato nella variabile "ricetta"
-console.log(ricetta) // che è una promise e non un valore pronto all'uso! 
+
+
+
+async function getChefBirthday(id) {
+    const ricetta = await fetchJson(`https://dummyjson.com/recipes/${id}`);
+    const user = await fetchJson(`https://dummyjson.com/users/${ricetta.userId}`)
+    return user.birthDate;
+}
+
+(async () => {
+    const compleannoChef = await getChefBirthday(2);
+    console.log('Lo chef è nato il ', compleannoChef);
+})();
+
+
+
+
+
+
