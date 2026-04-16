@@ -1,16 +1,24 @@
-async function fetchJson(url) {
-    const response = await fetch(url);
+/*async function fetchJson(url) {
+    const responseRicetta = await fetch(url);
     const obj = await response.json();
     return obj;
-}
-
-
+}*/
 
 async function getChefBirthday(id) {
-    const ricetta = await fetchJson(`https://dummyjson.com/recipes/${id}`);
+    const responseRicetta = await fetch(`https://dummyjson.com/recipes/${id}`);
+    const ricetta = await responseRicetta.json();
+    const chefResponse = await fetch(`https://dummyjson.com/users/${ricetta.userId}`);
+    const chef = await chefResponse.json();
+    return chef.birthDate;
+}
+
+
+
+/*async function getChefBirthday(id) {
+    const ricetta = await fetchJson();
     const user = await fetchJson(`https://dummyjson.com/users/${ricetta.userId}`)
     return user.birthDate;
-}
+}*/
 
 
 (async () => {
