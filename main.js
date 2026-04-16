@@ -5,10 +5,33 @@
 }*/
 
 async function getChefBirthday(id) {
-    const responseRicetta = await fetch(`https://dummyjson.com/recipes/${id}`);
-    const ricetta = await responseRicetta.json();
-    const chefResponse = await fetch(`https://dummyjson.com/users/${ricetta.userId}`);
-    const chef = await chefResponse.json();
+    let ricetta;
+
+    try {
+        const responseRicetta = await fetch(`https://dummyjson.com/recipes/${id}`);
+        ricetta = await responseRicetta.json();
+    } catch (error) {
+        throw new Error(`Impossibile recuperare ricetta id: ${id}`)
+    }
+
+    if (ricetta.message) {
+        throw new Error(ricetta.message)
+    }
+
+    let chef;
+
+    try {
+        const chefResponse = await fetch(`https://dummyjson.com/users/${ricetta.userId}`);
+        chef = await chefResponse.json();
+    } catch (error) {
+        throw new Error(`Impossibile recuperare chef id: ${id}`)
+    }
+
+    if (chef.message) {
+        throw new Error(chef.message)
+    }
+
+
     return chef.birthDate;
 }
 
